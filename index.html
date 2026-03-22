@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día de las Flores Amarillas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 30%, #90EE90 30%, #228B22 100%);
+            overflow-x: hidden;
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Nubes animadas */
+        .clouds {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            z-index: 1;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.8;
+            animation: float-cloud 20s infinite linear;
+        }
+
+        .cloud::before {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 20%;
+            left: -100px;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        @keyframes float-cloud {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        /* Sol brillante */
+        .sun {
+            position: fixed;
+            top: 50px;
+            right: 50px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #FFD700 30%, #FFA500 70%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px #FFD700, 0 0 100px #FFA500;
+            animation: sun-pulse 3s infinite;
+            z-index: 1;
+        }
+
+        @keyframes sun-pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 60px #FFD700, 0 0 100px #FFA500; }
+            50% { transform: scale(1.1); box-shadow: 0 0 80px #FFD700, 0 0 120px #FFA500; }
+        }
+
+        /* Título principal */
+        .title-container {
+            text-align: center;
+            padding-top: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5em;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FF8C00, #FFD700);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite, bounce 2s ease-in-out infinite;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .subtitle {
+            font-family: 'Pacifico', cursive;
+            font-size: 2em;
+            color: #2E8B57;
+            margin-top: 10px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+            animation: fade-in 2s ease-in;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Jardín de flores */
+        .garden {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 80px;
+            padding: 50px 20px;
+            min-height: 60vh;
+            position: relative;
+            z-index: 5;
+            flex-wrap: wrap;
+        }
+
+        /* Flor base */
+        .flower {
+            position: relative;
+            transform-origin: bottom center;
+            animation: sway 4s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .flower:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Tallo */
+        .stem {
+            width: 12px;
+            height: 200px;
+            background: linear-gradient(to right, #228B22, #32CD32, #228B22);
+            margin: 0 auto;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        /* Hojas mejoradas */
+        .leaf {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(45deg, #228B22, #32CD32);
+            border-radius: 0 100% 0 100%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .leaf.left {
+            left: -45px;
+            top: 50px;
+            transform: rotate(-45deg);
+            animation: leaf-move 3s ease-in-out infinite;
+        }
+
+        .leaf.right {
+            right: -45px;
+            top: 80px;
+            transform: rotate(135deg) scaleX(-1);
+            animation: leaf-move 3s ease-in-out infinite reverse;
+        }
+
+        @keyframes leaf-move {
+            0%, 100% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-40deg) scale(1.05); }
+        }
+
+        /* Pétalos del girasol */
+        .sunflower-head {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin-bottom: -20px;
+        }
+
+        .petals-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotate-slow 20s linear infinite;
+        }
+
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .petal {
+            position: absolute;
+            width: 60px;
+            height: 120px;
+            background: linear-gradient(to top, #FFD700, #FFA500 40%, #FFEB3B);
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            left: 50%;
+            top: 50%;
+            transform-origin: center bottom;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            margin-left: -30px;
+            margin-top: -120px;
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg) translateY(-60px); }
+        .petal:nth-child(2) { transform: rotate(22.5deg) translateY(-60px); }
+        .petal:nth-child(3) { transform: rotate(45deg) translateY(-60px); }
+        .petal:nth-child(4) { transform: rotate(67.5deg) translateY(-60px); }
+        .petal:nth-child(5) { transform: rotate(90deg) translateY(-60px); }
+        .petal:nth-child(6) { transform: rotate(112.5deg) translateY(-60px); }
+        .petal:nth-child(7) { transform: rotate(135deg) translateY(-60px); }
+        .petal:nth-child(8) { transform: rotate(157.5deg) translateY(-60px); }
+        .petal:nth-child(9) { transform: rotate(180deg) translateY(-60px); }
+        .petal:nth-child(10) { transform: rotate(202.5deg) translateY(-60px); }
+        .petal:nth-child(11) { transform: rotate(225deg) translateY(-60px); }
+        .petal:nth-child(12) { transform: rotate(247.5deg) translateY(-60px); }
+        .petal:nth-child(13) { transform: rotate(270deg) translateY(-60px); }
+        .petal:nth-child(14) { transform: rotate(292.5deg) translateY(-60px); }
+        .petal:nth-child(15) { transform: rotate(315deg) translateY(-60px); }
+        .petal:nth-child(16) { transform: rotate(337.5deg) translateY(-60px); }
+
+        /* Centro del girasol */
+        .center {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #8B4513, #654321, #3d2817);
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.5), 0 3px 10px rgba(0,0,0,0.3);
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .center::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, #5a3d2b 2px, transparent 2px);
+            background-size: 10px 10px;
+            opacity: 0.5;
+        }
+
+        /* Flor margarita estilo */
+        .daisy {
+            animation-delay: 1s;
+        }
+
+        .daisy .sunflower-head {
+            width: 200px;
+            height: 200px;
+        }
+
+        .daisy .petal {
+            width: 40px;
+            height: 100px;
+            background: linear-gradient(to top, #FFFACD, #FFEB3B, #FFD700);
+            margin-left: -20px;
+            margin-top: -100px;
+        }
+
+        .daisy .center {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #D2691E, #8B4513);
+        }
+
+        /* Flor tulipán estilo */
+        .tulip {
+            animation-delay: 2s;
+        }
+
+        .tulip-head {
+            position: relative;
+            width: 150px;
+            height: 200px;
+            margin-bottom: -30px;
+            z-index: 5;
+        }
+
+        .tulip-petal {
+            position: absolute;
+            bottom: 0;
+            width: 80px;
+            height: 180px;
+            background: linear-gradient(to top, #FF8C00, #FFD700, #FFEB3B);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .tulip-petal:nth-child(1) {
+            left: 10px;
+            transform: rotate(-10deg);
+            z-index: 1;
+        }
+
+        .tulip-petal:nth-child(2) {
+            right: 10px;
+            transform: rotate(10deg);
+            z-index: 1;
+        }
+
+        .tulip-petal:nth-child(3) {
+            left: 35px;
+            height: 200px;
+            background: linear-gradient(to top, #FFA500, #FFD700, #FFFACD);
+            z-index: 2;
+        }
+
+        /* Corazones flotantes */
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .heart {
+            position: absolute;
+            color: #FFD700;
+            font-size: 24px;
+            animation: float-up 4s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Mensaje inferior */
+        .message {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            margin: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 10;
+            position: relative;
+        }
+
+        .message p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: #2E8B57;
+            line-height: 1.4;
+        }
+
+        .message .emoji {
+            font-size: 1.5em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 3em; }
+            .subtitle { font-size: 1.5em; }
+            .garden { gap: 40px; }
+            .sunflower-head { transform: scale(0.7); }
+            .tulip-head { transform: scale(0.8); }
+            .message p { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sol -->
+    <div class="sun"></div>
+
+    <!-- Nubes -->
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud1" style="top: 10%; animation-delay: 5s; animation-duration: 25s;"></div>
+        <div class="cloud cloud1" style="top: 15%; animation-delay: 10s; animation-duration: 30s;"></div>
+    </div>
+
+    <!-- Corazones -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Título -->
+    <div class="title-container">
+        <h1>¡Feliz Día de las Flores Amarillas!</h1>
+        <p class="subtitle">Para ti, con mucho cariño 💛</p>
+    </div>
+
+    <!-- Jardín -->
+    <div class="garden">
+        <!-- Girasol Grande -->
+        <div class="flower" onclick="createHeart(event)">
+            <div class="sunflower-head">
+                <div class="petals-container">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                </div>
+                <div class="center"></div>
+            </div>
+            <div class="stem">
+                <div class="leaf left"></div>
+                <div class="leaf right"></div>
+            </div>
+        </div>
+
+        <!-- Margarita -->
+        <div class="flower daisy" onclick="createHeart(event)">
+            <div class="sunflower-head">
+                <div class="petals-container">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                </div>
+                <div class="center"></div>
+            </div>
+            <div class="stem">
+                <div class="leaf left"></div>
+                <div class="leaf right"></div>
+            </div>
+        </div>
+
+        <!-- Tulipán -->
+        <div class="flower tulip" onclick="createHeart(event)">
+            <div class="tulip-head">
+                <div class="tulip-petal"></div>
+                <div class="tulip-petal"></div>
+                <div class="tulip-petal"></div>
+            </div>
+            <div class="stem">
+                <div class="leaf left" style="top: 30px;"></div>
+                <div class="leaf right" style="top: 60px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensaje -->
+    <div class="message">
+        <p>
+            <span class="emoji">🌻</span> 
+            Con mucho  Amor y Cariño
+            <span class="emoji">🌻</span>
+        </p>
+    </div>
+
+    <script>
+        // Crear corazones automáticamente
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💛';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+            heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        // Crear corazones al hacer clic
+        function createHeart(event) {
+            const heartsContainer = document.getElementById('hearts');
+            for(let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = ['💛', '✨', '🌟', '💫'][Math.floor(Math.random() * 4)];
+                    heart.style.left = (event.clientX + (Math.random() - 0.5) * 100) + 'px';
+                    heart.style.top = event.clientY + 'px';
+                    heart.style.animationDuration = '2s';
+                    heartsContainer.appendChild(heart);
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 100);
+            }
+        }
+
+        // Generar corazones periódicamente
+        setInterval(createFloatingHearts, 800);
+    </script>
+</body>
+</html>
